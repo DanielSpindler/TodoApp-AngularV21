@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "start:prod": "ng build --configuration production && npx serve -s dist/FIDA-todo/browser -l 4200"
   },
   "prettier": {
     "printWidth": 100,
