@@ -1,9 +1,7 @@
 import {Component, effect, inject, signal} from '@angular/core';
-import {TodoInterface} from '../../../app';
-import {TodoTag} from '../todo-tag/todo-tag';
-import {LocalStorageService} from '../../../local-storage';
 import {FormsModule} from '@angular/forms';
 import {TodoService} from '../todo.service';
+import {TodoTag} from '../todo-tag/todo-tag';
 
 @Component({
   selector: 'app-todolist',
@@ -11,14 +9,13 @@ import {TodoService} from '../todo.service';
   templateUrl: './todolist.html',
 })
 export class Todolist {
-  protected readonly console = console;
   todoService = inject(TodoService);
 
   showModal = signal(false);
 
-  storage = inject(LocalStorageService);
   todos = signal(this.todoService.loadTodos());
 
+  newTodo = {title: '', description: '', deadline: ''};
 
   constructor() {
     effect(() => {
@@ -31,22 +28,19 @@ export class Todolist {
     this.showModal.set(!this.showModal());
   }
 
-
-  addTodo(titleInput: HTMLInputElement, descInput: HTMLInputElement, deadlineInput: HTMLInputElement) {
-    const newTodo = {
-      title: titleInput.value,
-      description: descInput.value,
+  addTodo() {
+    const todo = {
+      id: Date.now(),
+      title: this.newTodo.title,
+      description: this.newTodo.description,
       status: false,
-      deadline: deadlineInput.value
+      deadline: this.newTodo.deadline
     };
 
-    this.todos.update(list => [...list, newTodo]);
+    this.todos.update(list => [...list, todo]);
 
-    titleInput.value = '';
-    descInput.value = '';
-    deadlineInput.value = '';
+    this.newTodo = {title: '', description: '', deadline: ''};
 
     this.handleModal();
   }
-
 }

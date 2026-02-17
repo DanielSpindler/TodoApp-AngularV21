@@ -4,19 +4,17 @@
     <div class="fixed inset-0 bg-black/30 flex items-center justify-center">
       <div class="bg-white w-96 h-96 flex flex-col p-4 rounded-md relative">
         <button (click)="handleModal()" class="absolute font-bold text-2xl cursor-pointer top-0 right-2 ">X</button>
-        <form class="flex flex-col gap-2 text-lg font-bold" (ngSubmit)="addTodo(titleInput, descInput, deadlineInput)">
+        <form class="flex flex-col gap-2 text-lg font-bold" #todoForm="ngForm" (ngSubmit)="todoForm.form.valid && addTodo()">
           <label for="title">Title</label>
-          <input #titleInput class="bg-white/80 border-2 rounded-md shadow-md shadow-black/20" id="title" type="text"/>
+          <input required [(ngModel)]="newTodo.title" name="title" class="bg-white/80 border-2 rounded-md shadow-md shadow-black/20" id="title" type="text"/>
 
           <label>description</label>
-          <input #descInput class="bg-white/80 border-2 rounded-md shadow-md shadow-black/20" id="description"
-                 type="text"/>
+          <input required [(ngModel)]="newTodo.description" name="description" class="bg-white/80 border-2 rounded-md shadow-md shadow-black/20" id="description" type="text"/>
 
           <label>deadline</label>
-          <input #deadlineInput class="bg-white/80 border-2 rounded-md shadow-md shadow-black/20" id="deadline"
-                 type="date"/>
+          <input required [(ngModel)]="newTodo.deadline" name="deadline" class="bg-white/80 border-2 rounded-md shadow-md shadow-black/20" id="deadline" type="date"/>
 
-          <button class="text-xl font-bold mb-4" type="submit">
+          <button class="text-xl font-bold mb-4" type="submit" [disabled]="!todoForm.form.valid">
             Add Todo
           </button>
         </form>
