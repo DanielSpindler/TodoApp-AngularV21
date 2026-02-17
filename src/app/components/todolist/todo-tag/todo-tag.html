@@ -1,3 +1,5 @@
-<div class="w-38 h-12 text-white font-bold text-lg bg-green-600 flex justify-center items-center rounded-3xl"
+<div class="w-38 h-12 text-white font-bold text-lg bg-green-600 flex justify-center items-center rounded-3xl cursor-pointer hover:opacity-90"
      [ngClass]="todo()?.status ? 'bg-green-800/80' : 'bg-red-800/80'"
->{{todo()?.title}}</div>
+     (click)="this.router.navigate(['/todo', todo()?.id])">
+  {{todo()?.title}}
+</div>
