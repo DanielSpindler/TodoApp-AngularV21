@@ -1,6 +1,7 @@
-import {Component, input} from '@angular/core';
-import {TodoInterface} from '../../../app';
+import {Component, inject, input} from '@angular/core';
 import {NgClass} from '@angular/common';
+import {TodoInterface} from '../todo.service';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-todo-tag',
@@ -10,5 +11,8 @@ import {NgClass} from '@angular/common';
   templateUrl: './todo-tag.html',
 })
 export class TodoTag {
-todo = input<TodoInterface>()
+  router = inject(Router);
+
+  todo = input<TodoInterface>()
+  protected readonly console = console;
 }
