@@ -1,8 +1,7 @@
 import {Component, computed, effect, inject, signal} from '@angular/core';
 import {NgClass} from '@angular/common';
-import {ActivatedRoute} from '@angular/router';
-import {TodoService} from '../todo.service';
-import {TodoInterface} from '../../../app';
+import {ActivatedRoute, Router} from '@angular/router';
+import {TodoInterface, TodoService} from '../todo.service';
 
 @Component({
   selector: 'app-todo',
@@ -10,16 +9,26 @@ import {TodoInterface} from '../../../app';
   templateUrl: './todo.html',
 })
 export class Todo {
+  router = inject(Router);
   route = inject(ActivatedRoute);
   todoService = inject(TodoService);
-  todos: TodoInterface[] = this.todoService.loadTodos();
 
-  todoIndex = parseInt(this.route.snapshot.params['id']);
-  todo = signal(this.todos[this.todoIndex]);
+  todos = signal<TodoInterface[]>(this.todoService.loadTodos());
+
+  todo = computed(() => {
+    const id = parseInt(this.route.snapshot.params['id']);
+    return this.todos().find(todo => todo.id === id);
+  });
 
   constructor() {
     effect(() => {
-      this.todoService.saveTodos(this.todos);
+      this.todoService.saveTodos(this.todos());
     });
+  }
+
+  delete(id: number) {
+    this.todos.update(list => list.filter(todo => todo.id !== id));
+    this.todoService.saveTodos(this.todos());  // Make saveTodos public
+    this.router.navigateByUrl('/todos');
   }
 }
