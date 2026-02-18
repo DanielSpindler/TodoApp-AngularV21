@@ -1,5 +1,5 @@
 import {Injectable, inject} from '@angular/core';
-import { LocalStorageService } from '../../local-storage';
+import {LocalStorageService} from '../../local-storage';
 
 
 export interface TodoInterface {
@@ -18,11 +18,11 @@ export class TodoService {
   private STORAGE_KEY = 'todos';
 
   loadTodos() {
-      const stored = this.storage.load(this.STORAGE_KEY);
-      if (!stored) return [];
+    const stored = this.storage.load(this.STORAGE_KEY);
+    if (!stored) return [];
 
-      const parsed = JSON.parse(stored);
-      return Array.isArray(parsed) ? parsed : [];
+    const parsed = JSON.parse(stored);
+    return Array.isArray(parsed) ? parsed : [];
   }
 
   saveTodos(todos: TodoInterface[]) {

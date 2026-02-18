@@ -1,8 +1,7 @@
 <div
-  class="px-5 py-2 rounded-xl text-sm font-semibold bg-linear-to-r from-purple-600 to-blue-600
-         hover:from-purple-500 hover:to-blue-500 text-white shadow-lg shadow-purple-900/40
+  class="px-5 py-2 rounded-xl text-sm font-semibold bg-linear-to-r text-white shadow-lg shadow-purple-900/40
          active:scale-95 transition-all duration-200 cursor-pointer"
-  [ngClass]="todo()?.status ? 'bg-green-600/90 hover:bg-green-500/90 hover:shadow-xl hover:shadow-green-900/40' : 'bg-red-600/90 hover:bg-red-500/90 hover:shadow-xl hover:shadow-red-900/4'"
+  [ngClass]="todo()?.status ? 'hover:shadow-xl hover:shadow-green-900/4 from-green-600/50 via-green-950/45 to-green-600/45 hover:from-green-500/45 hover:to-green-500/45' : 'hover:shadow-xl hover:shadow-red-900/4 from-red-600/50 via-red-950/45 to-red-600/45 hover:from-red-500/45 hover:to-red-500/45'"
   (mouseup)="this.router.navigate(['/todo', todo()?.id])">
   {{ todo()?.title }}
 </div>
