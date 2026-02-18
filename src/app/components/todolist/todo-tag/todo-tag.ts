@@ -14,5 +14,4 @@ export class TodoTag {
   router = inject(Router);
 
   todo = input<TodoInterface>()
-  protected readonly console = console;
 }
