@@ -31,4 +31,9 @@ export class Todo {
     this.todoService.saveTodos(this.todos());  // Make saveTodos public
     this.router.navigateByUrl('/todos');
   }
+
+  statusUpdate(id: number) {
+
+
+  }
 }
