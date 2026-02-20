@@ -1,25 +1,25 @@
 <div class="w-fit flex flex-col mx-auto h-dvh">
   <button class="flex gap-2 text-lg font-bold items-center mx-auto text-white sm:mt-14 mt-2">
-  Status:
-  <div
-    class="px-3.5 py-3.5 rounded-full text-sm font-semibold bg-linear-to-r text-white shadow-lg shadow-purple-900/40 ring ring-purple-900/40
+    Status:
+    <div
+      class="px-3.5 py-3.5 rounded-full text-sm font-semibold bg-linear-to-r text-white shadow-lg shadow-purple-900/40 ring ring-purple-900/40
          active:scale-95 transition-all duration-200 cursor-pointer"
-    [ngClass]="todo()?.status ? 'hover:shadow-xl hover:shadow-green-900/4 from-green-600/50 via-green-950/45 to-green-600/45 hover:from-green-500/45 hover:to-green-500/45' : 'hover:shadow-xl hover:shadow-red-900/4 from-red-600/50 via-red-950/45 to-red-600/45 hover:from-red-500/45 hover:to-red-500/45'"
-  >
-  </div>
-</button>
-<div
-  class="rounded-lg text-white/90 my-[10%] p-8 shadow-xl transition-shadow shadow-purple-900/40 ring ring-purple-900/40">
-  <div class="flex flex-col sm:p-4">
-    <h2 class="text-xl font-extrabold text-center mb-4">{{ todo()!.title }}</h2>
-    <p
-      class="bg-slate-800 h-20 overflow-x-hidden overflow-y-auto break-normal p-4 rounded-md">{{ todo()!.description }}</p>
-    <div class="py-4 text-center">Fällig: {{ todo()!.deadline }}</div>
-    <button class="mt-2 py-2.5 rounded-xl font-semibold tracking-wide bg-linear-to-r from-purple-600 to-blue-600
+      [ngClass]="todo()?.status ? 'hover:shadow-xl hover:shadow-green-900/4 from-green-600/50 via-green-950/45 to-green-600/45 hover:from-green-500/45 hover:to-green-500/45' : 'hover:shadow-xl hover:shadow-red-900/4 from-red-600/50 via-red-950/45 to-red-600/45 hover:from-red-500/45 hover:to-red-500/45'"
+    >
+    </div>
+  </button>
+  <div
+    class="rounded-lg text-white/90 my-[10%] p-8 shadow-xl transition-shadow shadow-purple-900/40 ring ring-purple-900/40">
+    <div class="flex flex-col sm:p-4">
+      <h2 class="text-xl font-extrabold text-center mb-4">{{ todo()!.title }}</h2>
+      <p
+        class="bg-slate-800 h-20 overflow-x-hidden overflow-y-auto break-normal p-4 rounded-md">{{ todo()!.description }}</p>
+      <div class="py-4 text-center">Fällig: {{ todo()!.deadline }}</div>
+      <button class="mt-2 py-2.5 rounded-xl font-semibold tracking-wide bg-linear-to-r from-purple-600 to-blue-600
                    hover:from-purple-500 hover:to-blue-500 disabled:opacity-40 disabled:cursor-not-allowed
                    shadow-lg shadow-purple-900/40 active:scale-95 transition-all duration-200 cursor-pointer"
-            (click)="delete(todo()!.id)">Löschen
-    </button>
+              (click)="delete(todo()!.id)">Löschen
+      </button>
+    </div>
   </div>
-</div>
 </div>
