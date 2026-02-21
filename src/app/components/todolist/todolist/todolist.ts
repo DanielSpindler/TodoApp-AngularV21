@@ -1,7 +1,7 @@
-import {Component, effect, inject, signal} from '@angular/core';
-import {FormsModule} from '@angular/forms';
-import {TodoService} from '../todo.service';
-import {TodoTag} from '../todo-tag/todo-tag';
+import { Component, effect, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { TodoService } from '../todo.service';
+import { TodoTag } from '../todo-tag/todo-tag';
 
 @Component({
   selector: 'app-todolist',
@@ -13,9 +13,9 @@ export class Todolist {
 
   showModal = signal(false);
 
-  todos = signal(this.todoService.loadTodos());
+  todos = this.todoService.todosExposed;
 
-  newTodo = {title: '', description: '', deadline: ''};
+  newTodo = { title: '', description: '', deadline: '' };
 
   constructor() {
     effect(() => {
@@ -37,9 +37,9 @@ export class Todolist {
       deadline: this.newTodo.deadline
     };
 
-    this.todos.update(list => [...list, todo]);
+    this.todoService.addTodo(todo);
 
-    this.newTodo = {title: '', description: '', deadline: ''};
+    this.newTodo = { title: '', description: '', deadline: '' };
 
     this.handleModal();
   }
