@@ -1,20 +1,31 @@
-import { Injectable } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { LocalStorageService } from './local-storage';
 
-@Injectable({
-  providedIn: 'root',
-})
-export class LocalStorageService {
+describe('LocalStorageService', () => {
+  let service: LocalStorageService;
 
-  save(key: string, data: any): void {
-    localStorage.setItem(key, JSON.stringify(data));
-  }
+  beforeEach(() => {
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(LocalStorageService);
+    localStorage.clear();
+  });
 
-  load(key: string): any {
-    const item = localStorage.getItem(key);
-    return item ? JSON.parse(item) : null;
-  }
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
 
-  remove(key: string): void {
-    localStorage.removeItem(key);
-  }
-}
+  it('should save and load a value', () => {
+    service.save('key', 'value');
+    expect(service.load('key')).toBe('value');
+  });
+
+  it('should return null for a missing key', () => {
+    expect(service.load('missing')).toBeNull();
+  });
+
+  it('should remove a value', () => {
+    service.save('key', 'value');
+    service.remove('key');
+    expect(service.load('key')).toBeNull();
+  });
+});
