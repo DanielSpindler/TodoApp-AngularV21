@@ -1,8 +1,19 @@
-<div class="relative min-h-screen overflow-hidden">
+<div class="relative overflow-hidden">
+  <div
+    class="fixed sm:top-0 bottom-0 sm:bottom-auto left-0 right-0 z-40 sm:px-6 pt-4 flex items-center justify-between">
+    <span class="text-white/60 text-sm font-mono tracking-widest uppercase hidden sm:block">✦ My Todos</span>
+    <button (click)="handleModal()" class="px-5 py-4 sm:py-2 sm:rounded-xl text-sm font-semibold w-full sm:w-fit
+             bg-linear-to-r from-purple-600 to-blue-600
+             hover:from-purple-500 hover:to-blue-500
+             text-white shadow-lg shadow-purple-900/40
+             active:scale-95 transition-all duration-200">
+      + Add Todo
+    </button>
+  </div>
   @if (showModal()) {
   <div class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
-    <div class="relative w-96 rounded-2xl border border-white/10 shadow-2xl shadow-black/60
-                  bg-white/5 backdrop-blur-xl p-6 text-white">
+    <div
+      class="relative w-96 rounded-2xl border border-white/10 shadow-2xl shadow-black/60 bg-white/5 backdrop-blur-xl p-6 text-white">
 
       <div
         class="absolute -top-px left-1/2 -translate-x-1/2 w-48 h-px bg-linear-to-r from-transparent via-purple-400 to-transparent">
@@ -44,17 +55,6 @@
     </div>
   </div>
   }
-
-  <div class="fixed top-0 left-0 right-0 z-40 px-6 pt-4 flex items-center justify-between">
-    <span class="text-white/60 text-sm font-mono tracking-widest uppercase">✦ My Todos</span>
-    <button (click)="handleModal()" class="px-5 py-2 rounded-xl text-sm font-semibold
-             bg-linear-to-r from-purple-600 to-blue-600
-             hover:from-purple-500 hover:to-blue-500
-             text-white shadow-lg shadow-purple-900/40
-             active:scale-95 transition-all duration-200">
-      + Add Todo
-    </button>
-  </div>
 
   <div class="pt-20 px-8 pb-12 min-h-screen grid lg:grid-cols-6 md:grid-cols-3 grid-cols-1 content-start gap-6">
     @for (todo of todos(); track todo) {
