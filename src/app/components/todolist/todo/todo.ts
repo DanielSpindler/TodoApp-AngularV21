@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TodoService } from '../todo.service';
@@ -15,14 +15,8 @@ export class Todo {
   todoService = inject(TodoService);
   todos = this.todoService.todosExposed;
 
-  constructor() {
-    effect(() => {
-      this.todoService.saveTodos(this.todos());
-    });
-  }
-
-  todo = computed(() => {
+  todo = () => {
     const id = parseInt(this.route.snapshot.params['id']);
     return this.todos().find(todo => todo.id === id);
-  });
+  };
 }
