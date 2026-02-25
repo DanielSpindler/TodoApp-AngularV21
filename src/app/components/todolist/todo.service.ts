@@ -1,6 +1,6 @@
 import { Injectable, WritableSignal, inject, signal } from '@angular/core';
-import { LocalStorageService } from '../../local-storage';
 import { Router } from '@angular/router';
+import { LocalStorageService } from '../../local-storage.service';
 
 export interface TodoInterface {
   id: number;
